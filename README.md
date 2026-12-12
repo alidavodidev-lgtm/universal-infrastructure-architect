@@ -27,6 +27,10 @@ If you already have a project-local copy, use one installation per project to av
 
 Open the [skill instructions](SKILL.md) for the workflow and [companion skills](references/companion-skills.md) for task-specific recommendations.
 
+## Catalog
+
+The skill ships with 28 focused topic references, a searchable technology catalog, integration checks, and an optional architecture scoring tool. Open the [catalog tools](references/catalog-tools.md) for examples. The catalog is an evidence starting point and includes upstream references for verifying version-dependent details.
+
 ## Update
 
 Run `git pull --ff-only` from the installed skill directory.

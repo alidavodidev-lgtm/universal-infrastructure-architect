@@ -1,0 +1,1656 @@
+{
+  "version": 1,
+  "domains": {
+    "serialization": {
+      "title": "Serialization",
+      "decision": "Choose for schema evolution, decode cost, cross-language clients, and random access.",
+      "verification": "Check old readers and writers with realistic fixtures."
+    },
+    "compression": {
+      "title": "Compression",
+      "decision": "Compare representative compression ratio, encoding cost, decoding latency, and client support.",
+      "verification": "Benchmark with the project's chunks and a plain or existing baseline."
+    },
+    "data-formats": {
+      "title": "Data Formats",
+      "decision": "Separate in-memory interchange, persisted files, multidimensional arrays, and table metadata.",
+      "verification": "Check projection, update semantics, and compatibility with actual readers."
+    },
+    "network-protocols": {
+      "title": "Network Protocols",
+      "decision": "Separate transport, application protocol, and public network compatibility.",
+      "verification": "Check intermediaries, reconnection, head-of-line behavior, and platform support."
+    },
+    "api-and-rpc": {
+      "title": "API and RPC",
+      "decision": "Select the API style and contract separately. Preserve compatibility and define error and retry semantics.",
+      "verification": "Exercise the real client and verify schema evolution and timeouts."
+    },
+    "messaging-and-streaming": {
+      "title": "Messaging and Streaming",
+      "decision": "Separate work queues, event logs, fan-out, and stream computation.",
+      "verification": "Check delivery scope, ordering, recovery, deduplication, and backpressure."
+    },
+    "databases": {
+      "title": "Databases",
+      "decision": "Start with access patterns, transaction boundaries, concurrency, and ownership. Consider native capabilities before duplicating data.",
+      "verification": "Verify representative query plans, concurrency, and recovery."
+    },
+    "storage-and-caching": {
+      "title": "Storage and Caching",
+      "decision": "Establish the system of record and distinguish RAM cache, HTTP cache, object, file, and block storage.",
+      "verification": "Test stale reads, eviction, storage failure, and restores at the expected footprint."
+    },
+    "search-engines": {
+      "title": "Search Engines",
+      "decision": "Compare integrated full-text, standalone search, semantic retrieval, and hybrid ranking.",
+      "verification": "Use a labeled query set with freshness, latency, relevance, and data-duplication checks."
+    },
+    "data-engineering": {
+      "title": "Data Engineering",
+      "decision": "Distinguish ingestion, CDC, scheduling, transformation, query, and governance.",
+      "verification": "Check schema evolution, idempotent replay, lineage, late data and catalog ownership."
+    },
+    "performance-and-memory": {
+      "title": "Performance and Memory",
+      "decision": "Locate the actual bottleneck before replacing data structures, allocators, or runtime layers.",
+      "verification": "Compare tail latency, allocation, memory bandwidth, cache behavior, and CPU saturation."
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "decision": "Separate concurrency from parallel execution. Prefer bounded queues and clear ownership.",
+      "verification": "Check cancellation, interleavings, contention, queue bounds, and worst-case latency."
+    },
+    "security-and-cryptography": {
+      "title": "Security and Cryptography",
+      "decision": "Select established defensive controls and state the threat, trust boundary, and key lifecycle.",
+      "verification": "Validate permissions, rotation, integrity, recovery, isolation, and credential handling."
+    },
+    "authentication-and-licensing": {
+      "title": "Authentication and Licensing",
+      "decision": "Separate who the caller is, allowed actions, and commercial entitlements.",
+      "verification": "Verify key rotation, tenant boundaries, revocation, offline behavior, and recovery."
+    },
+    "software-architecture": {
+      "title": "Software Architecture",
+      "decision": "Pick service and data boundaries before technologies. Start with the fewest independently operated components that fit.",
+      "verification": "Test independent deployment, data ownership, rollback and fault boundaries."
+    },
+    "distributed-systems": {
+      "title": "Distributed Systems",
+      "decision": "Identify authority, replication model, partition behavior, and retry ownership.",
+      "verification": "Exercise partitions, duplicate requests, leader changes, and recovery in appropriate environments."
+    },
+    "network-infrastructure": {
+      "title": "Network Infrastructure",
+      "decision": "Use the least complicated traffic path that meets termination, policy, routing, and delivery requirements.",
+      "verification": "Verify buffering, timeout ownership, load behavior, reachability, and failover."
+    },
+    "containers-and-runtime": {
+      "title": "Containers and Runtime",
+      "decision": "Compare OS process, virtual machine, container and managed runtime without assuming orchestration.",
+      "verification": "Check isolation, startup, upgrades, quotas, persistent storage, and support."
+    },
+    "devops-and-deployment": {
+      "title": "DevOps and Deployment",
+      "decision": "Reuse existing delivery, artifact and state ownership. Distinguish provisioning from runtime rollout.",
+      "verification": "Verify restore or rollback, provenance, drift detection, permissions and reproducibility."
+    },
+    "observability": {
+      "title": "Observability",
+      "decision": "Start from a concrete diagnostic or service objective, then select signal and storage.",
+      "verification": "Check signal coverage, retention, sampling, cardinality, and PII exposure."
+    },
+    "testing-and-quality": {
+      "title": "Testing and Quality",
+      "decision": "Match evidence to risk and difficult failure modes. Prefer a small representative test over blanket infrastructure.",
+      "verification": "Record acceptance criteria, fixtures, controlled conditions, errors, and limits."
+    },
+    "financial-infrastructure": {
+      "title": "Financial Infrastructure",
+      "decision": "Identify feed guarantees, ordering, clock assumptions, hot paths and deterministic replay requirements.",
+      "verification": "Verify sequence gaps, snapshot recovery, timestamp precision, and tail jitter."
+    },
+    "ai-infrastructure": {
+      "title": "AI Infrastructure",
+      "decision": "Separate the model artifact, serving runtime, retrieval, tool interfaces, observability and evaluations.",
+      "verification": "Measure workload quality, throughput, memory, time to first token, and operational costs."
+    },
+    "desktop-and-web": {
+      "title": "Desktop and Web",
+      "decision": "Choose a runtime and rendering system against target platforms, workload and distribution requirements.",
+      "verification": "Verify update integrity, resource use, accessibility, offline behavior, and actual client support."
+    },
+    "multimedia": {
+      "title": "Multimedia",
+      "decision": "Separate codecs, containers, transport, media service and capture.",
+      "verification": "Verify client decoding, startup, end-to-end delay, throughput, and rights."
+    },
+    "iot-and-embedded": {
+      "title": "IoT and Embedded",
+      "decision": "Fit timing, memory, power, radio, and update recovery to the device lifecycle.",
+      "verification": "Validate in realistic conditions including intermittent connectivity and failed updates."
+    },
+    "common-services": {
+      "title": "Common Services",
+      "decision": "Reuse shared services for ordinary capabilities where their data, licensing and availability fit.",
+      "verification": "Validate failures, retries, privacy, and local fallback against the main workflow."
+    },
+    "standards-and-governance": {
+      "title": "Standards and Governance",
+      "decision": "Choose the records, compliance evidence and governance controls relevant to the team's actual boundaries.",
+      "verification": "Review ownership, exceptions, version lifecycle, and evidence freshness."
+    }
+  },
+  "records": {
+    "protocol-buffers": {
+      "name": "Protocol Buffers",
+      "domain": "serialization",
+      "purpose": "Schema-based binary serialization",
+      "source": "https://protobuf.dev/",
+      "capabilities": [
+        "schema and generated bindings"
+      ],
+      "use_cases": [
+        "typed service contracts"
+      ],
+      "avoid_when": [
+        "human-readable payloads required"
+      ],
+      "alternatives": [
+        "apache-avro",
+        "apache-thrift",
+        "messagepack",
+        "json"
+      ],
+      "checks": [
+        "field numbering",
+        "unknown fields",
+        "wire compatibility"
+      ]
+    },
+    "flatbuffers": {
+      "name": "FlatBuffers",
+      "domain": "serialization",
+      "purpose": "Direct access to serialized values",
+      "source": "https://flatbuffers.dev/"
+    },
+    "capn-proto": {
+      "name": "Cap'n Proto",
+      "domain": "serialization",
+      "purpose": "Binary encoding and RPC",
+      "source": "https://capnproto.org/"
+    },
+    "apache-avro": {
+      "name": "Apache Avro",
+      "domain": "serialization",
+      "purpose": "Schema-based encoding and evolution",
+      "source": "https://avro.apache.org/"
+    },
+    "messagepack": {
+      "name": "MessagePack",
+      "domain": "serialization",
+      "purpose": "Compact binary serialization",
+      "source": "https://msgpack.org/"
+    },
+    "cbor": {
+      "name": "CBOR",
+      "domain": "serialization",
+      "purpose": "Compact binary data interchange",
+      "source": "https://cbor.io/"
+    },
+    "json": {
+      "name": "JSON",
+      "domain": "serialization",
+      "purpose": "Text data interchange",
+      "source": "https://www.rfc-editor.org/rfc/rfc8259"
+    },
+    "apache-thrift": {
+      "name": "Apache Thrift",
+      "domain": "serialization",
+      "purpose": "Serialization and RPC",
+      "source": "https://thrift.apache.org/"
+    },
+    "bson": {
+      "name": "BSON",
+      "domain": "serialization",
+      "purpose": "Binary document representation",
+      "source": "https://bsonspec.org/"
+    },
+    "sbe": {
+      "name": "SBE",
+      "domain": "serialization",
+      "purpose": "Fixed-layout binary messages for latency-sensitive paths",
+      "source": "https://www.fixtrading.org/standards/sbe/"
+    },
+    "zstandard": {
+      "name": "Zstandard",
+      "domain": "compression",
+      "purpose": "General-purpose compression with configurable speed and ratio",
+      "source": "https://github.com/facebook/zstd",
+      "capabilities": [
+        "lossless",
+        "dictionary compression",
+        "configurable speed"
+      ],
+      "use_cases": [
+        "large binary exports",
+        "network egress reduction"
+      ],
+      "avoid_when": [
+        "decoder unavailable",
+        "CPU budget is low"
+      ],
+      "alternatives": [
+        "lz4",
+        "snappy",
+        "brotli",
+        "gzip",
+        "xz"
+      ],
+      "checks": [
+        "decoder and dictionary versions",
+        "resume boundaries",
+        "integrity"
+      ]
+    },
+    "lz4": {
+      "name": "LZ4",
+      "domain": "compression",
+      "purpose": "Fast lossless compression",
+      "source": "https://lz4.org/"
+    },
+    "snappy": {
+      "name": "Snappy",
+      "domain": "compression",
+      "purpose": "Fast compression with low overhead",
+      "source": "https://google.github.io/snappy/"
+    },
+    "brotli": {
+      "name": "Brotli",
+      "domain": "compression",
+      "purpose": "Lossless compression widely used for web content",
+      "source": "https://github.com/google/brotli"
+    },
+    "gzip": {
+      "name": "gzip",
+      "domain": "compression",
+      "purpose": "Portable compressed stream format",
+      "source": "https://www.rfc-editor.org/rfc/rfc1952"
+    },
+    "xz": {
+      "name": "XZ",
+      "domain": "compression",
+      "purpose": "High-ratio compression container",
+      "source": "https://tukaani.org/xz/"
+    },
+    "gorilla-compression": {
+      "name": "Gorilla compression",
+      "domain": "compression",
+      "purpose": "Encoding approach for time series",
+      "source": "https://www.vldb.org/pvldb/vol8/p1816-teller.pdf"
+    },
+    "zfp": {
+      "name": "ZFP",
+      "domain": "compression",
+      "purpose": "Compression of floating-point arrays",
+      "source": "https://computing.llnl.gov/projects/zfp"
+    },
+    "apache-parquet": {
+      "name": "Apache Parquet",
+      "domain": "data-formats",
+      "purpose": "Columnar file storage",
+      "source": "https://parquet.apache.org/",
+      "capabilities": [
+        "row groups",
+        "columnar encoding",
+        "compression"
+      ],
+      "use_cases": [
+        "selective reads of analytical data"
+      ],
+      "avoid_when": [
+        "in-place updates dominate"
+      ],
+      "alternatives": [
+        "apache-orc",
+        "apache-arrow"
+      ],
+      "checks": [
+        "logical types",
+        "schema",
+        "codec support"
+      ]
+    },
+    "apache-arrow": {
+      "name": "Apache Arrow",
+      "domain": "data-formats",
+      "purpose": "Columnar memory layout and interchange",
+      "source": "https://arrow.apache.org/"
+    },
+    "apache-orc": {
+      "name": "Apache ORC",
+      "domain": "data-formats",
+      "purpose": "Columnar analytical storage",
+      "source": "https://orc.apache.org/"
+    },
+    "hdf5": {
+      "name": "HDF5",
+      "domain": "data-formats",
+      "purpose": "Hierarchical multidimensional data",
+      "source": "https://www.hdfgroup.org/solutions/hdf5/"
+    },
+    "zarr": {
+      "name": "Zarr",
+      "domain": "data-formats",
+      "purpose": "Chunked multidimensional arrays",
+      "source": "https://zarr.dev/"
+    },
+    "apache-iceberg": {
+      "name": "Apache Iceberg",
+      "domain": "data-formats",
+      "purpose": "Table metadata and snapshots for analytical datasets",
+      "source": "https://iceberg.apache.org/"
+    },
+    "delta-lake": {
+      "name": "Delta Lake",
+      "domain": "data-formats",
+      "purpose": "Transactional table format over data files",
+      "source": "https://delta.io/"
+    },
+    "apache-hudi": {
+      "name": "Apache Hudi",
+      "domain": "data-formats",
+      "purpose": "Data lake tables with updates and incremental processing",
+      "source": "https://hudi.apache.org/"
+    },
+    "apache-paimon": {
+      "name": "Apache Paimon",
+      "domain": "data-formats",
+      "purpose": "Data lake table format for batch and streaming use",
+      "source": "https://paimon.apache.org/"
+    },
+    "tcp": {
+      "name": "TCP",
+      "domain": "network-protocols",
+      "purpose": "Reliable byte stream",
+      "source": "https://www.rfc-editor.org/rfc/rfc9293"
+    },
+    "udp": {
+      "name": "UDP",
+      "domain": "network-protocols",
+      "purpose": "Datagram transport",
+      "source": "https://www.rfc-editor.org/rfc/rfc768"
+    },
+    "quic": {
+      "name": "QUIC",
+      "domain": "network-protocols",
+      "purpose": "Multiplexed secure transport over UDP",
+      "source": "https://www.rfc-editor.org/rfc/rfc9000"
+    },
+    "http-1-1": {
+      "name": "HTTP/1.1",
+      "domain": "network-protocols",
+      "purpose": "HTTP messaging for widely compatible clients",
+      "source": "https://www.rfc-editor.org/rfc/rfc9112"
+    },
+    "http-2": {
+      "name": "HTTP/2",
+      "domain": "network-protocols",
+      "purpose": "Multiplexed HTTP streams",
+      "source": "https://www.rfc-editor.org/rfc/rfc9113"
+    },
+    "http-3": {
+      "name": "HTTP/3",
+      "domain": "network-protocols",
+      "purpose": "HTTP over QUIC",
+      "source": "https://www.rfc-editor.org/rfc/rfc9114"
+    },
+    "http-range-requests": {
+      "name": "HTTP Range Requests",
+      "domain": "network-protocols",
+      "purpose": "Partial HTTP content and resumable downloads",
+      "source": "https://www.rfc-editor.org/rfc/rfc9110.html#section-14",
+      "use_cases": ["Resume immutable file downloads", "Fetch selected byte ranges"],
+      "checks": ["Representation identity and validators", "Authorization on resumed requests", "Partial and unsatisfiable responses", "Intermediary support"]
+    },
+    "websocket": {
+      "name": "WebSocket",
+      "domain": "network-protocols",
+      "purpose": "Bidirectional application messages",
+      "source": "https://www.rfc-editor.org/rfc/rfc6455"
+    },
+    "webtransport": {
+      "name": "WebTransport",
+      "domain": "network-protocols",
+      "purpose": "Browser streams and datagrams",
+      "source": "https://www.w3.org/TR/webtransport/"
+    },
+    "webrtc": {
+      "name": "WebRTC",
+      "domain": "network-protocols",
+      "purpose": "Real-time browser media and data",
+      "source": "https://www.w3.org/TR/webrtc/"
+    },
+    "mqtt": {
+      "name": "MQTT",
+      "domain": "network-protocols",
+      "purpose": "Lightweight publish and subscribe",
+      "source": "https://mqtt.org/"
+    },
+    "coap": {
+      "name": "CoAP",
+      "domain": "network-protocols",
+      "purpose": "Application protocol for constrained devices",
+      "source": "https://www.rfc-editor.org/rfc/rfc7252"
+    },
+    "rest": {
+      "name": "REST",
+      "domain": "api-and-rpc",
+      "purpose": "Resource-oriented architectural style",
+      "source": "https://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm"
+    },
+    "grpc": {
+      "name": "gRPC",
+      "domain": "api-and-rpc",
+      "purpose": "Typed RPC and streaming",
+      "source": "https://grpc.io/"
+    },
+    "graphql": {
+      "name": "GraphQL",
+      "domain": "api-and-rpc",
+      "purpose": "Schema and client-selected data",
+      "source": "https://graphql.org/"
+    },
+    "connect-rpc": {
+      "name": "Connect RPC",
+      "domain": "api-and-rpc",
+      "purpose": "Typed RPC for browsers and servers",
+      "source": "https://connectrpc.com/"
+    },
+    "json-rpc": {
+      "name": "JSON-RPC",
+      "domain": "api-and-rpc",
+      "purpose": "JSON-based remote procedure calls",
+      "source": "https://www.jsonrpc.org/specification"
+    },
+    "server-sent-events": {
+      "name": "Server-Sent Events",
+      "domain": "api-and-rpc",
+      "purpose": "One-way HTTP event delivery",
+      "source": "https://html.spec.whatwg.org/multipage/server-sent-events.html"
+    },
+    "openapi": {
+      "name": "OpenAPI",
+      "domain": "api-and-rpc",
+      "purpose": "HTTP API contract specification",
+      "source": "https://spec.openapis.org/oas/latest.html"
+    },
+    "asyncapi": {
+      "name": "AsyncAPI",
+      "domain": "api-and-rpc",
+      "purpose": "Contract documentation for asynchronous interfaces",
+      "source": "https://www.asyncapi.com/"
+    },
+    "cloudevents": {
+      "name": "CloudEvents",
+      "domain": "api-and-rpc",
+      "purpose": "Common event envelope specification",
+      "source": "https://cloudevents.io/"
+    },
+    "model-context-protocol": {
+      "name": "Model Context Protocol",
+      "domain": "api-and-rpc",
+      "purpose": "Protocol for connecting models to tools and context",
+      "source": "https://modelcontextprotocol.io/"
+    },
+    "apache-kafka": {
+      "name": "Apache Kafka",
+      "domain": "messaging-and-streaming",
+      "purpose": "Partitioned event log and event streaming",
+      "source": "https://kafka.apache.org/",
+      "capabilities": [
+        "partitioned logs",
+        "consumer groups",
+        "replay"
+      ],
+      "use_cases": [
+        "independent consumers and durable replay"
+      ],
+      "avoid_when": [
+        "simple work queue suffices"
+      ],
+      "alternatives": [
+        "redpanda",
+        "apache-pulsar",
+        "rabbitmq",
+        "nats-jetstream"
+      ],
+      "checks": [
+        "ordering",
+        "retention",
+        "replication",
+        "consumer compatibility"
+      ]
+    },
+    "redpanda": {
+      "name": "Redpanda",
+      "domain": "messaging-and-streaming",
+      "purpose": "Event streaming with Kafka API compatibility",
+      "source": "https://www.redpanda.com/"
+    },
+    "apache-pulsar": {
+      "name": "Apache Pulsar",
+      "domain": "messaging-and-streaming",
+      "purpose": "Distributed messaging and streaming",
+      "source": "https://pulsar.apache.org/"
+    },
+    "rabbitmq": {
+      "name": "RabbitMQ",
+      "domain": "messaging-and-streaming",
+      "purpose": "Broker for delivery and routing",
+      "source": "https://www.rabbitmq.com/"
+    },
+    "nats-jetstream": {
+      "name": "NATS JetStream",
+      "domain": "messaging-and-streaming",
+      "purpose": "Persistent messaging and consumers",
+      "source": "https://docs.nats.io/nats-concepts/jetstream"
+    },
+    "redis-streams": {
+      "name": "Redis Streams",
+      "domain": "messaging-and-streaming",
+      "purpose": "Message log abstraction in Redis",
+      "source": "https://redis.io/docs/latest/develop/data-types/streams/"
+    },
+    "apache-flink": {
+      "name": "Apache Flink",
+      "domain": "messaging-and-streaming",
+      "purpose": "Stateful stream processing",
+      "source": "https://flink.apache.org/"
+    },
+    "apache-beam": {
+      "name": "Apache Beam",
+      "domain": "messaging-and-streaming",
+      "purpose": "Portable batch and streaming model",
+      "source": "https://beam.apache.org/"
+    },
+    "spark-structured-streaming": {
+      "name": "Spark Structured Streaming",
+      "domain": "messaging-and-streaming",
+      "purpose": "Stream processing in the Spark ecosystem",
+      "source": "https://spark.apache.org/streaming/"
+    },
+    "eclipse-mosquitto": {
+      "name": "Eclipse Mosquitto",
+      "domain": "messaging-and-streaming",
+      "purpose": "MQTT message broker",
+      "source": "https://mosquitto.org/"
+    },
+    "postgresql": {
+      "name": "PostgreSQL",
+      "domain": "databases",
+      "purpose": "General relational database",
+      "source": "https://www.postgresql.org/",
+      "capabilities": [
+        "transactions",
+        "relational constraints",
+        "indexes"
+      ],
+      "use_cases": [
+        "transactional data"
+      ],
+      "avoid_when": [
+        "embedded-only deployment"
+      ],
+      "alternatives": [
+        "mysql",
+        "sqlite",
+        "cockroachdb"
+      ],
+      "checks": [
+        "extensions",
+        "isolation",
+        "restore"
+      ]
+    },
+    "mysql": {
+      "name": "MySQL",
+      "domain": "databases",
+      "purpose": "Relational transactional database",
+      "source": "https://www.mysql.com/"
+    },
+    "sqlite": {
+      "name": "SQLite",
+      "domain": "databases",
+      "purpose": "Embedded relational storage",
+      "source": "https://sqlite.org/"
+    },
+    "duckdb": {
+      "name": "DuckDB",
+      "domain": "databases",
+      "purpose": "Embedded analytical database",
+      "source": "https://duckdb.org/"
+    },
+    "mongodb": {
+      "name": "MongoDB",
+      "domain": "databases",
+      "purpose": "Document database",
+      "source": "https://www.mongodb.com/"
+    },
+    "cassandra": {
+      "name": "Cassandra",
+      "domain": "databases",
+      "purpose": "Partitioned wide-column store",
+      "source": "https://cassandra.apache.org/"
+    },
+    "clickhouse": {
+      "name": "ClickHouse",
+      "domain": "databases",
+      "purpose": "Columnar analytical database",
+      "source": "https://clickhouse.com/"
+    },
+    "timescaledb": {
+      "name": "TimescaleDB",
+      "domain": "databases",
+      "purpose": "PostgreSQL-based time-series extension",
+      "source": "https://github.com/timescale/timescaledb"
+    },
+    "neo4j": {
+      "name": "Neo4j",
+      "domain": "databases",
+      "purpose": "Graph database",
+      "source": "https://neo4j.com/"
+    },
+    "qdrant": {
+      "name": "Qdrant",
+      "domain": "databases",
+      "purpose": "Vector search database",
+      "source": "https://qdrant.tech/"
+    },
+    "cockroachdb": {
+      "name": "CockroachDB",
+      "domain": "databases",
+      "purpose": "Distributed SQL database",
+      "source": "https://www.cockroachlabs.com/"
+    },
+    "rocksdb": {
+      "name": "RocksDB",
+      "domain": "databases",
+      "purpose": "Embedded key-value storage engine",
+      "source": "https://rocksdb.org/"
+    },
+    "amazon-s3": {
+      "name": "Amazon S3",
+      "domain": "storage-and-caching",
+      "purpose": "Managed object storage",
+      "source": "https://aws.amazon.com/s3/"
+    },
+    "ceph": {
+      "name": "Ceph",
+      "domain": "storage-and-caching",
+      "purpose": "Distributed object, file, and block storage",
+      "source": "https://ceph.io/"
+    },
+    "longhorn": {
+      "name": "Longhorn",
+      "domain": "storage-and-caching",
+      "purpose": "Distributed block storage for Kubernetes",
+      "source": "https://longhorn.io/"
+    },
+    "nfs": {
+      "name": "NFS",
+      "domain": "storage-and-caching",
+      "purpose": "Network file access",
+      "source": "https://www.rfc-editor.org/rfc/rfc8881"
+    },
+    "redis": {
+      "name": "Redis",
+      "domain": "storage-and-caching",
+      "purpose": "Memory-backed data structures and caching",
+      "source": "https://redis.io/"
+    },
+    "valkey": {
+      "name": "Valkey",
+      "domain": "storage-and-caching",
+      "purpose": "In-memory data store",
+      "source": "https://valkey.io/"
+    },
+    "memcached": {
+      "name": "Memcached",
+      "domain": "storage-and-caching",
+      "purpose": "Distributed memory cache",
+      "source": "https://memcached.org/"
+    },
+    "varnish-cache": {
+      "name": "Varnish Cache",
+      "domain": "storage-and-caching",
+      "purpose": "HTTP caching reverse proxy",
+      "source": "https://varnish-cache.org/"
+    },
+    "restic": {
+      "name": "Restic",
+      "domain": "storage-and-caching",
+      "purpose": "Backup and restore tooling",
+      "source": "https://restic.net/"
+    },
+    "apache-lucene": {
+      "name": "Apache Lucene",
+      "domain": "search-engines",
+      "purpose": "Text indexing and search library",
+      "source": "https://lucene.apache.org/"
+    },
+    "apache-solr": {
+      "name": "Apache Solr",
+      "domain": "search-engines",
+      "purpose": "Search service built on Lucene",
+      "source": "https://solr.apache.org/"
+    },
+    "opensearch": {
+      "name": "OpenSearch",
+      "domain": "search-engines",
+      "purpose": "Search and analytics engine",
+      "source": "https://opensearch.org/"
+    },
+    "elasticsearch": {
+      "name": "Elasticsearch",
+      "domain": "search-engines",
+      "purpose": "Search and analytics engine",
+      "source": "https://www.elastic.co/elasticsearch"
+    },
+    "meilisearch": {
+      "name": "Meilisearch",
+      "domain": "search-engines",
+      "purpose": "Search service with typo-tolerant retrieval",
+      "source": "https://www.meilisearch.com/"
+    },
+    "typesense": {
+      "name": "Typesense",
+      "domain": "search-engines",
+      "purpose": "Search server for low-latency queries",
+      "source": "https://typesense.org/"
+    },
+    "pgvector": {
+      "name": "pgvector",
+      "domain": "search-engines",
+      "purpose": "Vector search extension for PostgreSQL",
+      "source": "https://github.com/pgvector/pgvector"
+    },
+    "faiss": {
+      "name": "FAISS",
+      "domain": "search-engines",
+      "purpose": "Library for vector similarity search",
+      "source": "https://faiss.ai/"
+    },
+    "debezium": {
+      "name": "Debezium",
+      "domain": "data-engineering",
+      "purpose": "Change data capture connectors",
+      "source": "https://debezium.io/"
+    },
+    "airbyte": {
+      "name": "Airbyte",
+      "domain": "data-engineering",
+      "purpose": "Data integration and connectors",
+      "source": "https://airbyte.com/"
+    },
+    "dbt": {
+      "name": "dbt",
+      "domain": "data-engineering",
+      "purpose": "SQL transformation workflow",
+      "source": "https://www.getdbt.com/"
+    },
+    "apache-airflow": {
+      "name": "Apache Airflow",
+      "domain": "data-engineering",
+      "purpose": "Scheduled workflow orchestration",
+      "source": "https://airflow.apache.org/"
+    },
+    "dagster": {
+      "name": "Dagster",
+      "domain": "data-engineering",
+      "purpose": "Data orchestration",
+      "source": "https://dagster.io/"
+    },
+    "apache-spark": {
+      "name": "Apache Spark",
+      "domain": "data-engineering",
+      "purpose": "Distributed data processing",
+      "source": "https://spark.apache.org/"
+    },
+    "trino": {
+      "name": "Trino",
+      "domain": "data-engineering",
+      "purpose": "Distributed SQL query engine",
+      "source": "https://trino.io/"
+    },
+    "openlineage": {
+      "name": "OpenLineage",
+      "domain": "data-engineering",
+      "purpose": "Data lineage event standard",
+      "source": "https://openlineage.io/"
+    },
+    "great-expectations": {
+      "name": "Great Expectations",
+      "domain": "data-engineering",
+      "purpose": "Data quality validation tools",
+      "source": "https://greatexpectations.io/"
+    },
+    "simd": {
+      "name": "SIMD",
+      "domain": "performance-and-memory",
+      "purpose": "Parallel operations across values in a CPU register",
+      "source": "https://www.intel.com/content/www/us/en/docs/intrinsics-guide/index.html"
+    },
+    "cuda": {
+      "name": "CUDA",
+      "domain": "performance-and-memory",
+      "purpose": "NVIDIA GPU compute platform",
+      "source": "https://developer.nvidia.com/cuda-zone"
+    },
+    "opencl": {
+      "name": "OpenCL",
+      "domain": "performance-and-memory",
+      "purpose": "Cross-platform parallel programming standard",
+      "source": "https://www.khronos.org/opencl/"
+    },
+    "rocm": {
+      "name": "ROCm",
+      "domain": "performance-and-memory",
+      "purpose": "AMD GPU compute stack",
+      "source": "https://rocm.docs.amd.com/"
+    },
+    "jemalloc": {
+      "name": "jemalloc",
+      "domain": "performance-and-memory",
+      "purpose": "General-purpose memory allocator",
+      "source": "https://jemalloc.net/"
+    },
+    "mimalloc": {
+      "name": "mimalloc",
+      "domain": "performance-and-memory",
+      "purpose": "General-purpose memory allocator",
+      "source": "https://github.com/microsoft/mimalloc"
+    },
+    "dpdk": {
+      "name": "DPDK",
+      "domain": "performance-and-memory",
+      "purpose": "Userspace packet processing",
+      "source": "https://www.dpdk.org/"
+    },
+    "io-uring": {
+      "name": "io_uring",
+      "domain": "performance-and-memory",
+      "purpose": "Linux asynchronous I/O interface",
+      "source": "https://docs.kernel.org/io_uring/"
+    },
+    "lmax-disruptor": {
+      "name": "LMAX Disruptor",
+      "domain": "concurrency",
+      "purpose": "Ring-buffer-based concurrent event handoff",
+      "source": "https://github.com/LMAX-Exchange/disruptor"
+    },
+    "aeron": {
+      "name": "Aeron",
+      "domain": "concurrency",
+      "purpose": "Transport for low-latency messages",
+      "source": "https://aeron.io/"
+    },
+    "akka": {
+      "name": "Akka",
+      "domain": "concurrency",
+      "purpose": "Actor and distributed runtime toolkit",
+      "source": "https://akka.io/"
+    },
+    "orleans": {
+      "name": "Orleans",
+      "domain": "concurrency",
+      "purpose": "Virtual actor framework",
+      "source": "https://github.com/dotnet/orleans"
+    },
+    "erlang-otp": {
+      "name": "Erlang/OTP",
+      "domain": "concurrency",
+      "purpose": "Runtime and libraries for concurrent services",
+      "source": "https://www.erlang.org/"
+    },
+    "ray": {
+      "name": "Ray",
+      "domain": "concurrency",
+      "purpose": "Distributed compute framework",
+      "source": "https://www.ray.io/"
+    },
+    "tls-1-3": {
+      "name": "TLS 1.3",
+      "domain": "security-and-cryptography",
+      "purpose": "Authenticated channel encryption protocol",
+      "source": "https://www.rfc-editor.org/rfc/rfc8446"
+    },
+    "chacha20-poly1305": {
+      "name": "ChaCha20-Poly1305",
+      "domain": "security-and-cryptography",
+      "purpose": "Authenticated encryption construction",
+      "source": "https://www.rfc-editor.org/rfc/rfc8439"
+    },
+    "argon2id": {
+      "name": "Argon2id",
+      "domain": "security-and-cryptography",
+      "purpose": "Password hashing configuration family",
+      "source": "https://www.rfc-editor.org/rfc/rfc9106"
+    },
+    "hkdf": {
+      "name": "HKDF",
+      "domain": "security-and-cryptography",
+      "purpose": "Extract-and-expand key derivation",
+      "source": "https://www.rfc-editor.org/rfc/rfc5869"
+    },
+    "hashicorp-vault": {
+      "name": "HashiCorp Vault",
+      "domain": "security-and-cryptography",
+      "purpose": "Secrets and key lifecycle management",
+      "source": "https://developer.hashicorp.com/vault"
+    },
+    "sops": {
+      "name": "SOPS",
+      "domain": "security-and-cryptography",
+      "purpose": "Structured secrets file encryption",
+      "source": "https://github.com/getsops/sops"
+    },
+    "sigstore": {
+      "name": "Sigstore",
+      "domain": "security-and-cryptography",
+      "purpose": "Artifact signature and verification ecosystem",
+      "source": "https://www.sigstore.dev/"
+    },
+    "owasp-asvs": {
+      "name": "OWASP ASVS",
+      "domain": "security-and-cryptography",
+      "purpose": "Application security verification requirements",
+      "source": "https://owasp.org/www-project-application-security-verification-standard/"
+    },
+    "openid-connect": {
+      "name": "OpenID Connect",
+      "domain": "authentication-and-licensing",
+      "purpose": "Identity layer built on OAuth 2.0",
+      "source": "https://openid.net/developers/how-connect-works/"
+    },
+    "oauth-2-0": {
+      "name": "OAuth 2.0",
+      "domain": "authentication-and-licensing",
+      "purpose": "Delegated authorization framework",
+      "source": "https://www.rfc-editor.org/rfc/rfc6749"
+    },
+    "webauthn": {
+      "name": "WebAuthn",
+      "domain": "authentication-and-licensing",
+      "purpose": "Public-key credentials for web authentication",
+      "source": "https://www.w3.org/TR/webauthn-2/"
+    },
+    "keycloak": {
+      "name": "Keycloak",
+      "domain": "authentication-and-licensing",
+      "purpose": "Identity and access management server",
+      "source": "https://www.keycloak.org/"
+    },
+    "openfga": {
+      "name": "OpenFGA",
+      "domain": "authentication-and-licensing",
+      "purpose": "Relationship-based authorization service",
+      "source": "https://openfga.dev/"
+    },
+    "open-policy-agent": {
+      "name": "Open Policy Agent",
+      "domain": "authentication-and-licensing",
+      "purpose": "General-purpose policy engine",
+      "source": "https://www.openpolicyagent.org/"
+    },
+    "spiffe": {
+      "name": "SPIFFE",
+      "domain": "authentication-and-licensing",
+      "purpose": "Workload identity specifications",
+      "source": "https://spiffe.io/"
+    },
+    "the-update-framework": {
+      "name": "The Update Framework",
+      "domain": "authentication-and-licensing",
+      "purpose": "Signed update metadata and trust model",
+      "source": "https://theupdateframework.io/"
+    },
+    "modular-monolith": {
+      "name": "Modular monolith",
+      "domain": "software-architecture",
+      "purpose": "One deployment with explicit internal boundaries",
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/"
+    },
+    "microservices": {
+      "name": "Microservices",
+      "domain": "software-architecture",
+      "purpose": "Independent service boundaries and deployment",
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices"
+    },
+    "event-driven-architecture": {
+      "name": "Event-driven architecture",
+      "domain": "software-architecture",
+      "purpose": "Asynchronous coordination through events",
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven"
+    },
+    "saga": {
+      "name": "Saga",
+      "domain": "software-architecture",
+      "purpose": "Coordination by local transactions and compensation",
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga"
+    },
+    "cqrs": {
+      "name": "CQRS",
+      "domain": "software-architecture",
+      "purpose": "Separate command and query responsibilities",
+      "source": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs"
+    },
+    "transactional-outbox": {
+      "name": "Transactional outbox",
+      "domain": "software-architecture",
+      "purpose": "Durably relay events from authoritative writes",
+      "source": "https://microservices.io/patterns/data/transactional-outbox.html"
+    },
+    "raft": {
+      "name": "Raft",
+      "domain": "distributed-systems",
+      "purpose": "Replicated log consensus algorithm",
+      "source": "https://raft.github.io/"
+    },
+    "etcd": {
+      "name": "etcd",
+      "domain": "distributed-systems",
+      "purpose": "Distributed coordination and key-value store",
+      "source": "https://etcd.io/"
+    },
+    "apache-zookeeper": {
+      "name": "Apache ZooKeeper",
+      "domain": "distributed-systems",
+      "purpose": "Distributed coordination service",
+      "source": "https://zookeeper.apache.org/"
+    },
+    "consul": {
+      "name": "Consul",
+      "domain": "distributed-systems",
+      "purpose": "Service discovery and coordination tooling",
+      "source": "https://developer.hashicorp.com/consul"
+    },
+    "temporal": {
+      "name": "Temporal",
+      "domain": "distributed-systems",
+      "purpose": "Durable workflow orchestration",
+      "source": "https://temporal.io/"
+    },
+    "jepsen": {
+      "name": "Jepsen",
+      "domain": "distributed-systems",
+      "purpose": "Distributed correctness analysis framework",
+      "source": "https://jepsen.io/"
+    },
+    "nginx": {
+      "name": "NGINX",
+      "domain": "network-infrastructure",
+      "purpose": "Web server and reverse proxy",
+      "source": "https://nginx.org/"
+    },
+    "caddy": {
+      "name": "Caddy",
+      "domain": "network-infrastructure",
+      "purpose": "Web server and reverse proxy",
+      "source": "https://caddyserver.com/"
+    },
+    "haproxy": {
+      "name": "HAProxy",
+      "domain": "network-infrastructure",
+      "purpose": "Traffic proxy and load balancer",
+      "source": "https://www.haproxy.org/"
+    },
+    "envoy": {
+      "name": "Envoy",
+      "domain": "network-infrastructure",
+      "purpose": "Network and application proxy",
+      "source": "https://www.envoyproxy.io/"
+    },
+    "coredns": {
+      "name": "CoreDNS",
+      "domain": "network-infrastructure",
+      "purpose": "DNS server and discovery building block",
+      "source": "https://coredns.io/"
+    },
+    "wireguard": {
+      "name": "WireGuard",
+      "domain": "network-infrastructure",
+      "purpose": "VPN tunnel protocol and tooling",
+      "source": "https://www.wireguard.com/"
+    },
+    "istio": {
+      "name": "Istio",
+      "domain": "network-infrastructure",
+      "purpose": "Service mesh",
+      "source": "https://istio.io/"
+    },
+    "cilium": {
+      "name": "Cilium",
+      "domain": "network-infrastructure",
+      "purpose": "Networking and policy infrastructure",
+      "source": "https://cilium.io/"
+    },
+    "docker": {
+      "name": "Docker",
+      "domain": "containers-and-runtime",
+      "purpose": "Container tools and local build workflow",
+      "source": "https://docs.docker.com/"
+    },
+    "podman": {
+      "name": "Podman",
+      "domain": "containers-and-runtime",
+      "purpose": "Container engine",
+      "source": "https://podman.io/"
+    },
+    "containerd": {
+      "name": "containerd",
+      "domain": "containers-and-runtime",
+      "purpose": "Container runtime",
+      "source": "https://containerd.io/"
+    },
+    "kubernetes": {
+      "name": "Kubernetes",
+      "domain": "containers-and-runtime",
+      "purpose": "Container orchestration",
+      "source": "https://kubernetes.io/docs/"
+    },
+    "nomad": {
+      "name": "Nomad",
+      "domain": "containers-and-runtime",
+      "purpose": "Workload scheduler",
+      "source": "https://developer.hashicorp.com/nomad"
+    },
+    "firecracker": {
+      "name": "Firecracker",
+      "domain": "containers-and-runtime",
+      "purpose": "MicroVM virtualization",
+      "source": "https://firecracker-microvm.github.io/"
+    },
+    "gvisor": {
+      "name": "gVisor",
+      "domain": "containers-and-runtime",
+      "purpose": "Sandboxed container runtime",
+      "source": "https://gvisor.dev/"
+    },
+    "wasmtime": {
+      "name": "Wasmtime",
+      "domain": "containers-and-runtime",
+      "purpose": "WebAssembly runtime",
+      "source": "https://wasmtime.dev/"
+    },
+    "opentofu": {
+      "name": "OpenTofu",
+      "domain": "devops-and-deployment",
+      "purpose": "Declarative infrastructure management",
+      "source": "https://opentofu.org/"
+    },
+    "terraform": {
+      "name": "Terraform",
+      "domain": "devops-and-deployment",
+      "purpose": "Declarative infrastructure management",
+      "source": "https://developer.hashicorp.com/terraform"
+    },
+    "ansible": {
+      "name": "Ansible",
+      "domain": "devops-and-deployment",
+      "purpose": "Configuration and automation tooling",
+      "source": "https://docs.ansible.com/"
+    },
+    "pulumi": {
+      "name": "Pulumi",
+      "domain": "devops-and-deployment",
+      "purpose": "Infrastructure as code using programming languages",
+      "source": "https://www.pulumi.com/"
+    },
+    "helm": {
+      "name": "Helm",
+      "domain": "devops-and-deployment",
+      "purpose": "Kubernetes packaging",
+      "source": "https://helm.sh/"
+    },
+    "github-actions": {
+      "name": "GitHub Actions",
+      "domain": "devops-and-deployment",
+      "purpose": "Repository workflow and CI/CD automation",
+      "source": "https://docs.github.com/actions"
+    },
+    "argo-cd": {
+      "name": "Argo CD",
+      "domain": "devops-and-deployment",
+      "purpose": "Declarative Kubernetes delivery",
+      "source": "https://argo-cd.readthedocs.io/"
+    },
+    "bazel": {
+      "name": "Bazel",
+      "domain": "devops-and-deployment",
+      "purpose": "Build and test system",
+      "source": "https://bazel.build/"
+    },
+    "harbor": {
+      "name": "Harbor",
+      "domain": "devops-and-deployment",
+      "purpose": "Artifact and container registry",
+      "source": "https://goharbor.io/"
+    },
+    "opentelemetry": {
+      "name": "OpenTelemetry",
+      "domain": "observability",
+      "purpose": "Telemetry APIs, protocols, SDKs, and collection",
+      "source": "https://opentelemetry.io/"
+    },
+    "prometheus": {
+      "name": "Prometheus",
+      "domain": "observability",
+      "purpose": "Metrics collection and querying",
+      "source": "https://prometheus.io/"
+    },
+    "grafana": {
+      "name": "Grafana",
+      "domain": "observability",
+      "purpose": "Dashboards and visualization",
+      "source": "https://grafana.com/oss/grafana/"
+    },
+    "loki": {
+      "name": "Loki",
+      "domain": "observability",
+      "purpose": "Log aggregation",
+      "source": "https://grafana.com/oss/loki/"
+    },
+    "jaeger": {
+      "name": "Jaeger",
+      "domain": "observability",
+      "purpose": "Distributed tracing",
+      "source": "https://www.jaegertracing.io/"
+    },
+    "fluent-bit": {
+      "name": "Fluent Bit",
+      "domain": "observability",
+      "purpose": "Telemetry collection and routing",
+      "source": "https://fluentbit.io/"
+    },
+    "pyroscope": {
+      "name": "Pyroscope",
+      "domain": "observability",
+      "purpose": "Continuous profiling",
+      "source": "https://grafana.com/oss/pyroscope/"
+    },
+    "sentry": {
+      "name": "Sentry",
+      "domain": "observability",
+      "purpose": "Application error monitoring",
+      "source": "https://sentry.io/"
+    },
+    "testcontainers": {
+      "name": "Testcontainers",
+      "domain": "testing-and-quality",
+      "purpose": "Container-backed integration test fixtures",
+      "source": "https://testcontainers.com/"
+    },
+    "pact": {
+      "name": "Pact",
+      "domain": "testing-and-quality",
+      "purpose": "Consumer-driven contract testing",
+      "source": "https://pact.io/"
+    },
+    "playwright": {
+      "name": "Playwright",
+      "domain": "testing-and-quality",
+      "purpose": "Browser interaction and verification tooling",
+      "source": "https://playwright.dev/"
+    },
+    "k6": {
+      "name": "k6",
+      "domain": "testing-and-quality",
+      "purpose": "Load testing tool",
+      "source": "https://grafana.com/oss/k6/"
+    },
+    "hypothesis": {
+      "name": "Hypothesis",
+      "domain": "testing-and-quality",
+      "purpose": "Property-based testing",
+      "source": "https://hypothesis.readthedocs.io/"
+    },
+    "tla": {
+      "name": "TLA+",
+      "domain": "testing-and-quality",
+      "purpose": "Specification and model checking",
+      "source": "https://lamport.azurewebsites.net/tla/tla.html"
+    },
+    "toxiproxy": {
+      "name": "Toxiproxy",
+      "domain": "testing-and-quality",
+      "purpose": "Network fault simulation",
+      "source": "https://github.com/Shopify/toxiproxy"
+    },
+    "cyclonedx": {
+      "name": "CycloneDX",
+      "domain": "testing-and-quality",
+      "purpose": "Software bill of materials standard",
+      "source": "https://cyclonedx.org/"
+    },
+    "fix-protocol": {
+      "name": "FIX Protocol",
+      "domain": "financial-infrastructure",
+      "purpose": "Electronic financial messaging standards",
+      "source": "https://www.fixtrading.org/standards/"
+    },
+    "itch": {
+      "name": "ITCH",
+      "domain": "financial-infrastructure",
+      "purpose": "Market data message family",
+      "source": "https://www.nasdaqtrader.com/Trader.aspx?id=DPSpecs"
+    },
+    "ouch": {
+      "name": "OUCH",
+      "domain": "financial-infrastructure",
+      "purpose": "Order entry message family",
+      "source": "https://www.nasdaqtrader.com/Trader.aspx?id=DPSpecs"
+    },
+    "chronicle-queue": {
+      "name": "Chronicle Queue",
+      "domain": "financial-infrastructure",
+      "purpose": "Persistent low-latency message queue",
+      "source": "https://github.com/OpenHFT/Chronicle-Queue"
+    },
+    "questdb": {
+      "name": "QuestDB",
+      "domain": "financial-infrastructure",
+      "purpose": "Time-series database",
+      "source": "https://questdb.com/"
+    },
+    "ptp": {
+      "name": "PTP",
+      "domain": "financial-infrastructure",
+      "purpose": "Precision time synchronization protocol",
+      "source": "https://standards.ieee.org/ieee/1588/6825/"
+    },
+    "onnx": {
+      "name": "ONNX",
+      "domain": "ai-infrastructure",
+      "purpose": "Interchange format for machine learning graphs",
+      "source": "https://onnx.ai/"
+    },
+    "safetensors": {
+      "name": "Safetensors",
+      "domain": "ai-infrastructure",
+      "purpose": "Tensor serialization format",
+      "source": "https://github.com/huggingface/safetensors"
+    },
+    "onnx-runtime": {
+      "name": "ONNX Runtime",
+      "domain": "ai-infrastructure",
+      "purpose": "Inference runtime",
+      "source": "https://onnxruntime.ai/"
+    },
+    "llama-cpp": {
+      "name": "llama.cpp",
+      "domain": "ai-infrastructure",
+      "purpose": "Local language-model inference tooling",
+      "source": "https://github.com/ggml-org/llama.cpp"
+    },
+    "vllm": {
+      "name": "vLLM",
+      "domain": "ai-infrastructure",
+      "purpose": "Language-model serving and inference runtime",
+      "source": "https://docs.vllm.ai/"
+    },
+    "tensorrt": {
+      "name": "TensorRT",
+      "domain": "ai-infrastructure",
+      "purpose": "GPU inference optimization and runtime",
+      "source": "https://developer.nvidia.com/tensorrt"
+    },
+    "mlflow": {
+      "name": "MLflow",
+      "domain": "ai-infrastructure",
+      "purpose": "Experiment and model lifecycle tooling",
+      "source": "https://mlflow.org/"
+    },
+    "langfuse": {
+      "name": "Langfuse",
+      "domain": "ai-infrastructure",
+      "purpose": "LLM tracing and evaluation tooling",
+      "source": "https://langfuse.com/"
+    },
+    "tauri": {
+      "name": "Tauri",
+      "domain": "desktop-and-web",
+      "purpose": "Desktop application framework using WebViews",
+      "source": "https://tauri.app/"
+    },
+    "electron": {
+      "name": "Electron",
+      "domain": "desktop-and-web",
+      "purpose": "Desktop application framework built on Chromium and Node.js",
+      "source": "https://www.electronjs.org/"
+    },
+    "qt": {
+      "name": "Qt",
+      "domain": "desktop-and-web",
+      "purpose": "Cross-platform native application framework",
+      "source": "https://www.qt.io/"
+    },
+    "avalonia": {
+      "name": "Avalonia",
+      "domain": "desktop-and-web",
+      "purpose": "Cross-platform .NET UI framework",
+      "source": "https://avaloniaui.net/"
+    },
+    "winui": {
+      "name": "WinUI",
+      "domain": "desktop-and-web",
+      "purpose": "Native Windows UI framework",
+      "source": "https://learn.microsoft.com/windows/apps/winui/"
+    },
+    "indexeddb": {
+      "name": "IndexedDB",
+      "domain": "desktop-and-web",
+      "purpose": "Browser database API",
+      "source": "https://www.w3.org/TR/IndexedDB/"
+    },
+    "webgpu": {
+      "name": "WebGPU",
+      "domain": "desktop-and-web",
+      "purpose": "Web graphics and compute API",
+      "source": "https://www.w3.org/TR/webgpu/"
+    },
+    "service-workers": {
+      "name": "Service Workers",
+      "domain": "desktop-and-web",
+      "purpose": "Browser background request and cache lifecycle API",
+      "source": "https://www.w3.org/TR/service-workers/"
+    },
+    "ffmpeg": {
+      "name": "FFmpeg",
+      "domain": "multimedia",
+      "purpose": "Media processing toolkit",
+      "source": "https://ffmpeg.org/"
+    },
+    "gstreamer": {
+      "name": "GStreamer",
+      "domain": "multimedia",
+      "purpose": "Media pipeline framework",
+      "source": "https://gstreamer.freedesktop.org/"
+    },
+    "av1": {
+      "name": "AV1",
+      "domain": "multimedia",
+      "purpose": "Video codec",
+      "source": "https://aomedia.org/av1/"
+    },
+    "opus": {
+      "name": "Opus",
+      "domain": "multimedia",
+      "purpose": "Interactive audio codec",
+      "source": "https://opus-codec.org/"
+    },
+    "hls": {
+      "name": "HLS",
+      "domain": "multimedia",
+      "purpose": "HTTP Live Streaming",
+      "source": "https://www.rfc-editor.org/rfc/rfc8216"
+    },
+    "srt": {
+      "name": "SRT",
+      "domain": "multimedia",
+      "purpose": "Low-latency streaming transport",
+      "source": "https://github.com/Haivision/srt"
+    },
+    "livekit": {
+      "name": "LiveKit",
+      "domain": "multimedia",
+      "purpose": "Real-time media infrastructure",
+      "source": "https://livekit.io/"
+    },
+    "tesseract": {
+      "name": "Tesseract",
+      "domain": "multimedia",
+      "purpose": "Optical character recognition engine",
+      "source": "https://tesseract-ocr.github.io/"
+    },
+    "zephyr": {
+      "name": "Zephyr",
+      "domain": "iot-and-embedded",
+      "purpose": "Embedded operating system",
+      "source": "https://www.zephyrproject.org/"
+    },
+    "freertos": {
+      "name": "FreeRTOS",
+      "domain": "iot-and-embedded",
+      "purpose": "Embedded real-time operating system",
+      "source": "https://www.freertos.org/"
+    },
+    "yocto-project": {
+      "name": "Yocto Project",
+      "domain": "iot-and-embedded",
+      "purpose": "Build tooling for custom embedded Linux systems",
+      "source": "https://www.yoctoproject.org/"
+    },
+    "buildroot": {
+      "name": "Buildroot",
+      "domain": "iot-and-embedded",
+      "purpose": "Embedded Linux build system",
+      "source": "https://buildroot.org/"
+    },
+    "opc-ua": {
+      "name": "OPC UA",
+      "domain": "iot-and-embedded",
+      "purpose": "Industrial interoperability specifications",
+      "source": "https://opcfoundation.org/about/opc-technologies/opc-ua/"
+    },
+    "lorawan": {
+      "name": "LoRaWAN",
+      "domain": "iot-and-embedded",
+      "purpose": "Low-power wide-area network specification family",
+      "source": "https://lora-alliance.org/"
+    },
+    "mcuboot": {
+      "name": "MCUboot",
+      "domain": "iot-and-embedded",
+      "purpose": "Secure bootloader for microcontrollers",
+      "source": "https://docs.mcuboot.com/"
+    },
+    "ros-2": {
+      "name": "ROS 2",
+      "domain": "iot-and-embedded",
+      "purpose": "Robotics middleware and tools",
+      "source": "https://docs.ros.org/"
+    },
+    "smtp": {
+      "name": "SMTP",
+      "domain": "common-services",
+      "purpose": "Email transport protocol",
+      "source": "https://www.rfc-editor.org/rfc/rfc5321"
+    },
+    "openfeature": {
+      "name": "OpenFeature",
+      "domain": "common-services",
+      "purpose": "Vendor-neutral feature flag API",
+      "source": "https://openfeature.dev/"
+    },
+    "firebase-cloud-messaging": {
+      "name": "Firebase Cloud Messaging",
+      "domain": "common-services",
+      "purpose": "Mobile and web push messaging",
+      "source": "https://firebase.google.com/docs/cloud-messaging"
+    },
+    "postgis": {
+      "name": "PostGIS",
+      "domain": "common-services",
+      "purpose": "Spatial support for PostgreSQL",
+      "source": "https://postgis.net/"
+    },
+    "gdal": {
+      "name": "GDAL",
+      "domain": "common-services",
+      "purpose": "Geospatial data processing library",
+      "source": "https://gdal.org/"
+    },
+    "icu": {
+      "name": "ICU",
+      "domain": "common-services",
+      "purpose": "Internationalization libraries",
+      "source": "https://icu.unicode.org/"
+    },
+    "iana-time-zone-database": {
+      "name": "IANA Time Zone Database",
+      "domain": "common-services",
+      "purpose": "Time zone data registry",
+      "source": "https://www.iana.org/time-zones"
+    },
+    "uuid": {
+      "name": "UUID",
+      "domain": "common-services",
+      "purpose": "Identifier formats and generation semantics",
+      "source": "https://www.rfc-editor.org/rfc/rfc9562"
+    },
+    "c4-model": {
+      "name": "C4 Model",
+      "domain": "standards-and-governance",
+      "purpose": "Software architecture diagramming model",
+      "source": "https://c4model.com/"
+    },
+    "adr": {
+      "name": "ADR",
+      "domain": "standards-and-governance",
+      "purpose": "Document a decision with context and consequences",
+      "source": "https://adr.github.io/"
+    },
+    "nist-csf": {
+      "name": "NIST CSF",
+      "domain": "standards-and-governance",
+      "purpose": "Cybersecurity risk governance framework",
+      "source": "https://www.nist.gov/cyberframework"
+    },
+    "spdx": {
+      "name": "SPDX",
+      "domain": "standards-and-governance",
+      "purpose": "Supply-chain data and license identifiers standard",
+      "source": "https://spdx.dev/"
+    },
+    "slsa": {
+      "name": "SLSA",
+      "domain": "standards-and-governance",
+      "purpose": "Software supply-chain integrity framework",
+      "source": "https://slsa.dev/"
+    },
+    "semantic-versioning": {
+      "name": "Semantic Versioning",
+      "domain": "standards-and-governance",
+      "purpose": "API compatibility versioning convention",
+      "source": "https://semver.org/"
+    },
+    "wcag-2-2": {
+      "name": "WCAG 2.2",
+      "domain": "standards-and-governance",
+      "purpose": "Web content accessibility guidelines",
+      "source": "https://www.w3.org/TR/WCAG22/"
+    }
+  }
+}

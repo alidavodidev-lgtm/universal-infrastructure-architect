@@ -1,0 +1,291 @@
+{
+  "serialization": [
+    "protocol-buffers",
+    "flatbuffers",
+    "capn-proto",
+    "apache-avro",
+    "messagepack",
+    "cbor",
+    "json",
+    "apache-thrift",
+    "bson",
+    "sbe"
+  ],
+  "compression": [
+    "zstandard",
+    "lz4",
+    "snappy",
+    "brotli",
+    "gzip",
+    "xz",
+    "gorilla-compression",
+    "zfp"
+  ],
+  "data-formats": [
+    "apache-parquet",
+    "apache-arrow",
+    "apache-orc",
+    "hdf5",
+    "zarr",
+    "apache-iceberg",
+    "delta-lake",
+    "apache-hudi",
+    "apache-paimon"
+  ],
+  "network-protocols": [
+    "tcp",
+    "udp",
+    "quic",
+    "http-1-1",
+    "http-2",
+    "http-3",
+    "http-range-requests",
+    "websocket",
+    "webtransport",
+    "webrtc",
+    "mqtt",
+    "coap"
+  ],
+  "api-and-rpc": [
+    "rest",
+    "grpc",
+    "graphql",
+    "connect-rpc",
+    "json-rpc",
+    "server-sent-events",
+    "openapi",
+    "asyncapi",
+    "cloudevents",
+    "model-context-protocol"
+  ],
+  "messaging-and-streaming": [
+    "apache-kafka",
+    "redpanda",
+    "apache-pulsar",
+    "rabbitmq",
+    "nats-jetstream",
+    "redis-streams",
+    "apache-flink",
+    "apache-beam",
+    "spark-structured-streaming",
+    "eclipse-mosquitto"
+  ],
+  "databases": [
+    "postgresql",
+    "mysql",
+    "sqlite",
+    "duckdb",
+    "mongodb",
+    "cassandra",
+    "clickhouse",
+    "timescaledb",
+    "neo4j",
+    "qdrant",
+    "cockroachdb",
+    "rocksdb"
+  ],
+  "storage-and-caching": [
+    "amazon-s3",
+    "ceph",
+    "longhorn",
+    "nfs",
+    "redis",
+    "valkey",
+    "memcached",
+    "varnish-cache",
+    "restic"
+  ],
+  "search-engines": [
+    "apache-lucene",
+    "apache-solr",
+    "opensearch",
+    "elasticsearch",
+    "meilisearch",
+    "typesense",
+    "pgvector",
+    "faiss"
+  ],
+  "data-engineering": [
+    "debezium",
+    "airbyte",
+    "dbt",
+    "apache-airflow",
+    "dagster",
+    "apache-spark",
+    "trino",
+    "openlineage",
+    "great-expectations"
+  ],
+  "performance-and-memory": [
+    "simd",
+    "cuda",
+    "opencl",
+    "rocm",
+    "jemalloc",
+    "mimalloc",
+    "dpdk",
+    "io-uring"
+  ],
+  "concurrency": [
+    "lmax-disruptor",
+    "aeron",
+    "akka",
+    "orleans",
+    "erlang-otp",
+    "ray"
+  ],
+  "security-and-cryptography": [
+    "tls-1-3",
+    "chacha20-poly1305",
+    "argon2id",
+    "hkdf",
+    "hashicorp-vault",
+    "sops",
+    "sigstore",
+    "owasp-asvs"
+  ],
+  "authentication-and-licensing": [
+    "openid-connect",
+    "oauth-2-0",
+    "webauthn",
+    "keycloak",
+    "openfga",
+    "open-policy-agent",
+    "spiffe",
+    "the-update-framework"
+  ],
+  "software-architecture": [
+    "modular-monolith",
+    "microservices",
+    "event-driven-architecture",
+    "saga",
+    "cqrs",
+    "transactional-outbox"
+  ],
+  "distributed-systems": [
+    "raft",
+    "etcd",
+    "apache-zookeeper",
+    "consul",
+    "temporal",
+    "jepsen"
+  ],
+  "network-infrastructure": [
+    "nginx",
+    "caddy",
+    "haproxy",
+    "envoy",
+    "coredns",
+    "wireguard",
+    "istio",
+    "cilium"
+  ],
+  "containers-and-runtime": [
+    "docker",
+    "podman",
+    "containerd",
+    "kubernetes",
+    "nomad",
+    "firecracker",
+    "gvisor",
+    "wasmtime"
+  ],
+  "devops-and-deployment": [
+    "opentofu",
+    "terraform",
+    "ansible",
+    "pulumi",
+    "helm",
+    "github-actions",
+    "argo-cd",
+    "bazel",
+    "harbor"
+  ],
+  "observability": [
+    "opentelemetry",
+    "prometheus",
+    "grafana",
+    "loki",
+    "jaeger",
+    "fluent-bit",
+    "pyroscope",
+    "sentry"
+  ],
+  "testing-and-quality": [
+    "testcontainers",
+    "pact",
+    "playwright",
+    "k6",
+    "hypothesis",
+    "tla",
+    "toxiproxy",
+    "cyclonedx"
+  ],
+  "financial-infrastructure": [
+    "fix-protocol",
+    "itch",
+    "ouch",
+    "chronicle-queue",
+    "questdb",
+    "ptp"
+  ],
+  "ai-infrastructure": [
+    "onnx",
+    "safetensors",
+    "onnx-runtime",
+    "llama-cpp",
+    "vllm",
+    "tensorrt",
+    "mlflow",
+    "langfuse"
+  ],
+  "desktop-and-web": [
+    "tauri",
+    "electron",
+    "qt",
+    "avalonia",
+    "winui",
+    "indexeddb",
+    "webgpu",
+    "service-workers"
+  ],
+  "multimedia": [
+    "ffmpeg",
+    "gstreamer",
+    "av1",
+    "opus",
+    "hls",
+    "srt",
+    "livekit",
+    "tesseract"
+  ],
+  "iot-and-embedded": [
+    "zephyr",
+    "freertos",
+    "yocto-project",
+    "buildroot",
+    "opc-ua",
+    "lorawan",
+    "mcuboot",
+    "ros-2"
+  ],
+  "common-services": [
+    "smtp",
+    "openfeature",
+    "firebase-cloud-messaging",
+    "postgis",
+    "gdal",
+    "icu",
+    "iana-time-zone-database",
+    "uuid"
+  ],
+  "standards-and-governance": [
+    "c4-model",
+    "adr",
+    "nist-csf",
+    "spdx",
+    "slsa",
+    "semantic-versioning",
+    "wcag-2-2"
+  ]
+}

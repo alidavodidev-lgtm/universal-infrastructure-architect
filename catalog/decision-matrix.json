@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "scale": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "hard_constraints": [
+    "security",
+    "licensing",
+    "compatibility",
+    "deployment"
+  ],
+  "criteria": {
+    "performance": 25,
+    "security": 20,
+    "scalability": 15,
+    "resource_efficiency": 10,
+    "reliability": 10,
+    "maintainability": 10,
+    "cost": 5,
+    "compatibility": 5
+  }
+}

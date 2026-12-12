@@ -27,6 +27,10 @@ Keep arbitrary language preferences out of candidate discovery. Factor runtime, 
 - [Technology evidence record](references/technology-record.md) for a requested catalog or reusable evidence.
 - [Companion skills](references/companion-skills.md) only when a named skill can fill a gap or the user requests recommendations.
 
+## Catalog, validation, and maintenance
+
+For a specialist question, use the [28-topic index](references/topic-index.md) or one bounded lookup in the [catalog tools](references/catalog-tools.md). For an architecture decision, use the decision workflow to filter hard constraints before any comparison. Use [solution patterns](patterns/index.md) and the verification steps only for the relevant workload. For requested catalog updates, follow the on-demand evidence refresh in catalog tools.
+
 ## Work and cost boundaries
 
 Stop discovery after the relevant decision is supportable. Use measurements already available. Establish a budget and an explicit stopping condition before a requested benchmark or deeper audit. Keep research focused on material unknowns and verify current product and version claims against primary sources when required. Prefer existing local tooling and skip new services, packages, background jobs, and paid calls without task authorization.

@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "parts": [
+        "protocol-buffers",
+        "zstandard",
+        "http-2"
+      ],
+      "use_case": "Compact typed binary export",
+      "checks": [
+        "Check compression placement and decoding",
+        "Test range resume if needed"
+      ]
+    },
+    {
+      "parts": [
+        "apache-arrow",
+        "apache-parquet",
+        "zstandard"
+      ],
+      "use_case": "Memory interchange and compressed columnar persistence",
+      "checks": [
+        "Check codec availability and logical type round trips",
+        "Measure projection and parse cost"
+      ]
+    },
+    {
+      "parts": [
+        "postgresql",
+        "debezium",
+        "apache-kafka"
+      ],
+      "use_case": "Change data capture and durable event consumers",
+      "checks": [
+        "Check connector and server versions",
+        "Verify WAL retention, privileges, replays and idempotency"
+      ]
+    },
+    {
+      "parts": [
+        "opentelemetry",
+        "prometheus",
+        "grafana"
+      ],
+      "use_case": "Metrics collection and visualization",
+      "checks": [
+        "Confirm exporter and scraper configuration",
+        "Set cardinality and retention limits"
+      ]
+    },
+    {
+      "parts": [
+        "openid-connect",
+        "keycloak",
+        "openfga"
+      ],
+      "use_case": "Federated identity and relationship authorization",
+      "checks": [
+        "Map subject and tenant identifiers",
+        "Verify invalidation and dependency failure"
+      ]
+    }
+  ]
+}
